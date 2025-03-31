@@ -1,7 +1,9 @@
+package MetodoSeleccion;
+
 import java.util.Arrays;
 
-public class MetodoInsercion {
-    
+public class MetodoSeleccion {
+
     public static int[][] ordenarAscendente(int[] arreglo, boolean ascendente, boolean pasos) {
         int[] arr = arreglo.clone();
         int n = arr.length;

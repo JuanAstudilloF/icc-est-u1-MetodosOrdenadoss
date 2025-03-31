@@ -1,13 +1,16 @@
+package MetodoSeleccion;
+
 import java.util.Arrays;
 import java.util.Scanner;
 
-public class App {
+public class APP {
+
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
-            int[] arreglo = { 10, 9, 21, 5, 15, 2, -1, 0 };
-            System.out.println("Arreglo original: " + Arrays.toString(arreglo));
+            int[] arreglo = { 12, -7, 25, 0, -15, 33, 19, -22, 5, 48, -3, 27, -30, 14, 7, -1, 41, 20, -11, 8};
+            System.out.println("Arreglo original:" + Arrays.toString(arreglo));
 
-            System.out.println("Seleccione el método de ordenamiento: ");
+            System.out.println("Seleccione el metodo de ordenamiento:");
             System.out.println("1. Burbuja\n2. Selección\n3. Inserción\n4. Burbuja Mejorado");
             int opcion = scanner.nextInt();
 
@@ -33,15 +36,14 @@ public class App {
                     resultados = MetodoBurbujaMejorado.ordenarAscendente(arreglo, ascendente, pasos);
                     break;
                 default:
-                    System.out.println("Opción no válida.");
+                    System.out.println("Opcion no valida");
                     System.exit(0);
             }
 
-            // Asignamos el arreglo ordenado a la variable arreglo para imprimirlo correctamente
             arreglo = resultados[0];
 
-            System.out.println("Arreglo ordenado: " + Arrays.toString(arreglo));
-            System.out.println("Comparaciones: " + resultados[1][0] + ", Cambios: " + resultados[1][1]);
+            System.out.println("Arreglo ordenado:" + Arrays.toString(arreglo));
+            System.out.println("Comparaciones:" + resultados[1][0] + ", cambios:" + resultados[1][1]);
         }
     }
 }

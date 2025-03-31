@@ -1,21 +1,24 @@
+package MetodoSeleccion;
+
 import java.util.Arrays;
 
-class MetodoBurbuja {
+public class MetodoInsercion {
     public static int[][] ordenarAscendente(int[] arreglo, boolean ascendente, boolean pasos) {
         int[] arr = arreglo.clone();
         int n = arr.length;
         int comparaciones = 0, cambios = 0;
 
-        for (int i = 0; i < n - 1; i++) {
-            for (int j = 0; j < n - 1 - i; j++) {
+        for (int i = 1; i < n; i++) {
+            int clave = arr[i];
+            int j = i - 1;
+            while (j >= 0 && ((ascendente && arr[j] > clave) || (!ascendente && arr[j] < clave))) {
+                arr[j + 1] = arr[j];
+                j--;
                 comparaciones++;
-                if ((ascendente && arr[j] > arr[j + 1]) || (!ascendente && arr[j] < arr[j + 1])) {
-                    int temp = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = temp;
-                    cambios++;
-                }
+                cambios++;
             }
+            arr[j + 1] = clave;
+            cambios++;
             if (pasos) imprimirArreglo(arr);
         }
         return new int[][] { arr, { comparaciones, cambios } };
@@ -24,4 +27,5 @@ class MetodoBurbuja {
     public static void imprimirArreglo(int[] arreglo) {
         System.out.println(Arrays.toString(arreglo));
     }
+
 }
