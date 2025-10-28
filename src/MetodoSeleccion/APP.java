@@ -7,7 +7,7 @@ public class APP {
 
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
-            int[] arreglo = { 12, -7, 25, 0, -15, 33, 19, -22, 5, 48, -3, 27, -30, 14, 7, -1, 41, 20, -11, 8};
+            int[] arreglo = { 19, 24, -19, -28, 5, 30, -12, 34, -9, 52, 0, 45};
             System.out.println("Arreglo original:" + Arrays.toString(arreglo));
 
             System.out.println("Seleccione el metodo de ordenamiento:");
