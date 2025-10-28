@@ -11,11 +11,13 @@ public class APP {
             System.out.println("Arreglo original:" + Arrays.toString(arreglo));
 
             System.out.println("Seleccione el metodo de ordenamiento:");
-            System.out.println("1. Burbuja\n2. Selección\n3. Inserción\n4. Burbuja Mejorado");
+            System.out.println("1. Selección\n2. Inserción\n3. Burbuja Mejorado");
             int opcion = scanner.nextInt();
 
-            System.out.println("Ordenar en forma ascendente? (true/false): ");
-            boolean ascendente = scanner.nextBoolean();
+            System.out.print("¿Ordenar en forma ascendente (A) o descendente (D)?: ");
+            String orden = scanner.next().toUpperCase();
+            boolean ascendente = orden.equals("A");
+
 
             System.out.println("Mostrar pasos intermedios? (true/false): ");
             boolean pasos = scanner.nextBoolean();
@@ -24,15 +26,12 @@ public class APP {
 
             switch (opcion) {
                 case 1:
-                    resultados = MetodoBurbuja.ordenarAscendente(arreglo, ascendente, pasos);
-                    break;
-                case 2:
                     resultados = MetodoSeleccion.ordenarAscendente(arreglo, ascendente, pasos);
                     break;
-                case 3:
+                case 2:
                     resultados = MetodoInsercion.ordenarAscendente(arreglo, ascendente, pasos);
                     break;
-                case 4:
+                case 3:
                     resultados = MetodoBurbujaMejorado.ordenarAscendente(arreglo, ascendente, pasos);
                     break;
                 default:
